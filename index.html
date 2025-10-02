@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo"> <img src="https://dumbways.id/assets/images/brandred.png" style="width: 50px;">
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">My Project</a>
+        </nav>
+        <a href="#" class="contact-btn">Contact Me</a>
+    </header>
+
+
+    <section class="form-section">
+        <h2>ADD MY PROJECT</h2>
+        <form id="projectForm">
+            <label>Project Name</label>
+            <input type="text" id="projectName" placeholder="Enter project name" required>
+
+            <div class="date-inputs">
+                <div>
+                    <label>Start Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <div>
+                    <label>End Date</label>
+                    <input type="date" id="endDate" required>
+                </div>
+            </div>
+
+            <label>Description</label>
+            <textarea id="description" rows="5" placeholder="Enter description" required></textarea>
+
+            <label>Technologies</label>
+            <div class="tech-options">
+                <label><input type="checkbox" value="NodeJs"> Node Js</label>
+                <label><input type="checkbox" value="NextJs"> Next Js</label>
+                <label><input type="checkbox" value="ReactJs"> React Js</label>
+                <label><input type="checkbox" value="TypeScript"> TypeScript</label>
+            </div>
+
+            <label>Upload Image</label>
+            <input type="file" id="imageInput" accept="image/*">
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </section>
+
+
+    <section class="project-list">
+        <h2>MY PROJECT</h2>
+        <div class="cards" id="projectList">
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
