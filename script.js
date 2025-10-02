@@ -2,9 +2,9 @@ const form = document.getElementById("projectForm");
 const projectList = document.getElementById("projectList");
 
 let projects = JSON.parse(localStorage.getItem("projects")) || [];
-let editIndex = null; // untuk tahu sedang edit project keberapa
+let editIndex = null;
 
-// 🔹 Render project ke halaman
+
 function renderProjects() {
     projectList.innerHTML = "";
     projects.forEach((proj, index) => {
@@ -27,7 +27,7 @@ function renderProjects() {
     });
 }
 
-// 🔹 Tambah / Update Project
+
 form.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -49,12 +49,11 @@ form.addEventListener("submit", function (e) {
     const newProject = { name, start, end, desc, techs, image: imageURL };
 
     if (editIndex === null) {
-        // ➕ Tambah baru
         projects.push(newProject);
     } else {
-        // ✏️ Update project lama
+
         projects[editIndex] = newProject;
-        editIndex = null; // reset ke mode tambah
+        editIndex = null;
         form.querySelector("button[type='submit']").textContent = "Submit";
     }
 
@@ -63,14 +62,14 @@ form.addEventListener("submit", function (e) {
     form.reset();
 });
 
-// 🔹 Hapus project
+
 function deleteProject(index) {
     projects.splice(index, 1);
     localStorage.setItem("projects", JSON.stringify(projects));
     renderProjects();
 }
 
-// 🔹 Edit project
+
 function editProject(index) {
     const proj = projects[index];
     document.getElementById("projectName").value = proj.name;
@@ -78,15 +77,14 @@ function editProject(index) {
     document.getElementById("endDate").value = proj.end;
     document.getElementById("description").value = proj.desc;
 
-    // centang ulang teknologi
+
     document.querySelectorAll(".tech-options input").forEach(input => {
         input.checked = proj.techs.includes(input.value);
     });
 
-    // catat index project yang sedang diedit
+
     editIndex = index;
     form.querySelector("button[type='submit']").textContent = "Update Project";
 }
 
-// 🔹 Render saat load awal
 renderProjects();
