@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Project</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo"> <img src="https://dumbways.id/assets/images/brandred.png" style="width: 50px;">
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">My Project</a>
+        </nav>
+        <a href="#" class="contact-btn">Contact Me</a>
+    </header>
+
+    <!-- ================= DETAIL PROJECT ================= -->
+    <section id="detailPage">
+        <div class="container">
+            <h1 id="detailTitle">Project Name</h1>
+
+            <div class="detail-meta">
+                <p><b>Duration:</b> <span id="detailDate"></span></p>
+                <p><b>Technologies:</b> <span id="detailTech"></span></p>
+            </div>
+
+            <div class="detail-img">
+                <img id="detailImage" src="" alt="Project Image" />
+            </div>
+
+            <div class="detail-desc">
+                <h3>Description</h3>
+                <p id="detailDesc"></p>
+            </div>
+
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                ← Back to Projects
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Ambil data project dari localStorage
+        const projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+        // Ambil ID dari URL (misal: ?id=0)
+        const params = new URLSearchParams(window.location.search);
+        const projectId = params.get("id");
+
+        // Jika project ditemukan
+        if (projectId !== null && projects[projectId]) {
+            const p = projects[projectId];
+            document.getElementById("detailTitle").textContent = p.name;
+            document.getElementById("detailDate").textContent =
+                p.startDate + " - " + p.endDate;
+            document.getElementById("detailTech").textContent = p.technologies;
+            document.getElementById("detailDesc").textContent = p.description;
+            document.getElementById("detailImage").src = p.image || "default.jpg";
+        } else {
+            document.querySelector(".container").innerHTML =
+                "<h2>Project not found 😢</h2>";
+        }
+    </script>
+</body>
+
+</html>
